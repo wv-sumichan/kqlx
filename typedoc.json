@@ -1,0 +1,62 @@
+{
+    "cleanOutputDir": true,
+    "customFooterHtml": "© 2026 wv-sumichan",
+    "entryPoints": [
+        "./src/index.ts"
+    ],
+    "entryPointStrategy": "resolve",
+    "excludeExternals": true,
+    "excludeReferences": true,
+    "includeVersion": true,
+    "lang": "ja",
+    "name": "KQLX",
+    "out": "docs",
+    "plugin": [
+        "typedoc-material-theme"
+    ],
+    "searchInComments": true,
+    "searchInDocuments": true,
+    "tsconfig": "tsconfig.json",
+    "navigation": {
+        "includeCategories": true,
+        "includeGroups": false,
+        "includeFolders": true,
+        "compactFolders": true,
+        "excludeReferences": true
+    },
+    "categorizeByGroup": false,
+    "categoryOrder": [
+        "実行時に使う",
+        "設定時に使う",
+        "クエリの解析",
+        "コンテキスト",
+        "フィールドの型",
+        "型の扱いを変える",
+        "エラー",
+        "AST",
+        "*"
+    ],
+    "excludeInternal": true,
+    "excludePrivate": true,
+    "validation": {
+        "notExported": true,
+        "invalidLink": true,
+        "notDocumented": true
+    },
+    "requiredToBeDocumented": [
+        "Class",
+        "Interface",
+        "TypeAlias",
+        "Function",
+        "Method",
+        "Variable",
+        "Accessor"
+    ],
+    "projectDocuments": [
+        "guide/usage.md",
+        "guide/grammar.md",
+        "guide/differences.md"
+    ],
+    "sortEntryPoints": false,
+    "gitRevision": "main"
+}

@@ -1,0 +1,269 @@
+<!DOCTYPE html><html class="default" lang="ja" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>使い方 | KQLX - v1.0.0-beta.1</title><meta name="description" content="Documentation for KQLX"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --md-sys-color-primary: #f6be46;
+    --md-sys-color-on-primary: #412d00;
+    --md-sys-color-primary-container: #5d4200;
+    --md-sys-color-on-primary-container: #ffdea3;
+    --md-sys-color-secondary: #d9c4a0;
+    --md-sys-color-on-secondary: #3b2f15;
+    --md-sys-color-secondary-container: #53452a;
+    --md-sys-color-on-secondary-container: #f6e0bb;
+    --md-sys-color-tertiary: #b2cfa8;
+    --md-sys-color-on-tertiary: #1e361a;
+    --md-sys-color-tertiary-container: #344d2f;
+    --md-sys-color-on-tertiary-container: #cdebc2;
+    --md-sys-color-error: #ffb4ab;
+    --md-sys-color-on-error: #690005;
+    --md-sys-color-error-container: #93000a;
+    --md-sys-color-on-error-container: #ffb4ab;
+    --md-sys-color-background: #1e1b16;
+    --md-sys-color-on-background: #e9e1d9;
+    --md-sys-color-surface: #1e1b16;
+    --md-sys-color-on-surface: #e9e1d9;
+    --md-sys-color-surface-variant: #4e4639;
+    --md-sys-color-on-surface-variant: #d1c5b4;
+    --md-sys-color-outline: #9a8f80;
+    --md-sys-color-outline-variant: #4e4639;
+    --md-sys-color-shadow: #000000;
+    --md-sys-color-scrim: #000000;
+    --md-sys-color-inverse-surface: #e9e1d9;
+    --md-sys-color-inverse-on-surface: #34302a;
+    --md-sys-color-inverse-primary: #7a5900;
+    --md-sys-color-surface-dim: #16130e;
+    --md-sys-color-surface-bright: #3d3933;
+    --md-sys-color-surface-container-lowest: #110e09;
+    --md-sys-color-surface-container-low: #1e1b16;
+    --md-sys-color-surface-container: #221f1a;
+    --md-sys-color-surface-container-high: #2d2924;
+    --md-sys-color-surface-container-highest: #38342e
+  }
+}
+:root[data-theme="dark"] {
+  --md-sys-color-primary: #f6be46;
+  --md-sys-color-on-primary: #412d00;
+  --md-sys-color-primary-container: #5d4200;
+  --md-sys-color-on-primary-container: #ffdea3;
+  --md-sys-color-secondary: #d9c4a0;
+  --md-sys-color-on-secondary: #3b2f15;
+  --md-sys-color-secondary-container: #53452a;
+  --md-sys-color-on-secondary-container: #f6e0bb;
+  --md-sys-color-tertiary: #b2cfa8;
+  --md-sys-color-on-tertiary: #1e361a;
+  --md-sys-color-tertiary-container: #344d2f;
+  --md-sys-color-on-tertiary-container: #cdebc2;
+  --md-sys-color-error: #ffb4ab;
+  --md-sys-color-on-error: #690005;
+  --md-sys-color-error-container: #93000a;
+  --md-sys-color-on-error-container: #ffb4ab;
+  --md-sys-color-background: #1e1b16;
+  --md-sys-color-on-background: #e9e1d9;
+  --md-sys-color-surface: #1e1b16;
+  --md-sys-color-on-surface: #e9e1d9;
+  --md-sys-color-surface-variant: #4e4639;
+  --md-sys-color-on-surface-variant: #d1c5b4;
+  --md-sys-color-outline: #9a8f80;
+  --md-sys-color-outline-variant: #4e4639;
+  --md-sys-color-shadow: #000000;
+  --md-sys-color-scrim: #000000;
+  --md-sys-color-inverse-surface: #e9e1d9;
+  --md-sys-color-inverse-on-surface: #34302a;
+  --md-sys-color-inverse-primary: #7a5900;
+  --md-sys-color-surface-dim: #16130e;
+  --md-sys-color-surface-bright: #3d3933;
+  --md-sys-color-surface-container-lowest: #110e09;
+  --md-sys-color-surface-container-low: #1e1b16;
+  --md-sys-color-surface-container: #221f1a;
+  --md-sys-color-surface-container-high: #2d2924;
+  --md-sys-color-surface-container-highest: #38342e
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --md-sys-color-primary: #7a5900;
+    --md-sys-color-on-primary: #ffffff;
+    --md-sys-color-primary-container: #ffdea3;
+    --md-sys-color-on-primary-container: #261900;
+    --md-sys-color-secondary: #6c5c3f;
+    --md-sys-color-on-secondary: #ffffff;
+    --md-sys-color-secondary-container: #f6e0bb;
+    --md-sys-color-on-secondary-container: #251a04;
+    --md-sys-color-tertiary: #4b6545;
+    --md-sys-color-on-tertiary: #ffffff;
+    --md-sys-color-tertiary-container: #cdebc2;
+    --md-sys-color-on-tertiary-container: #092007;
+    --md-sys-color-error: #ba1a1a;
+    --md-sys-color-on-error: #ffffff;
+    --md-sys-color-error-container: #ffdad6;
+    --md-sys-color-on-error-container: #410002;
+    --md-sys-color-background: #fffbff;
+    --md-sys-color-on-background: #1e1b16;
+    --md-sys-color-surface: #fffbff;
+    --md-sys-color-on-surface: #1e1b16;
+    --md-sys-color-surface-variant: #ede1cf;
+    --md-sys-color-on-surface-variant: #4e4639;
+    --md-sys-color-outline: #7f7667;
+    --md-sys-color-outline-variant: #d1c5b4;
+    --md-sys-color-shadow: #000000;
+    --md-sys-color-scrim: #000000;
+    --md-sys-color-inverse-surface: #34302a;
+    --md-sys-color-inverse-on-surface: #f8efe7;
+    --md-sys-color-inverse-primary: #f6be46;
+    --md-sys-color-surface-dim: #e1d9d0;
+    --md-sys-color-surface-bright: #fff8f2;
+    --md-sys-color-surface-container-lowest: #ffffff;
+    --md-sys-color-surface-container-low: #fbf2e9;
+    --md-sys-color-surface-container: #f5ede4;
+    --md-sys-color-surface-container-high: #efe7de;
+    --md-sys-color-surface-container-highest: #e9e1d9
+  }
+}
+:root[data-theme="light"] {
+  --md-sys-color-primary: #7a5900;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #ffdea3;
+  --md-sys-color-on-primary-container: #261900;
+  --md-sys-color-secondary: #6c5c3f;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #f6e0bb;
+  --md-sys-color-on-secondary-container: #251a04;
+  --md-sys-color-tertiary: #4b6545;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #cdebc2;
+  --md-sys-color-on-tertiary-container: #092007;
+  --md-sys-color-error: #ba1a1a;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #ffdad6;
+  --md-sys-color-on-error-container: #410002;
+  --md-sys-color-background: #fffbff;
+  --md-sys-color-on-background: #1e1b16;
+  --md-sys-color-surface: #fffbff;
+  --md-sys-color-on-surface: #1e1b16;
+  --md-sys-color-surface-variant: #ede1cf;
+  --md-sys-color-on-surface-variant: #4e4639;
+  --md-sys-color-outline: #7f7667;
+  --md-sys-color-outline-variant: #d1c5b4;
+  --md-sys-color-shadow: #000000;
+  --md-sys-color-scrim: #000000;
+  --md-sys-color-inverse-surface: #34302a;
+  --md-sys-color-inverse-on-surface: #f8efe7;
+  --md-sys-color-inverse-primary: #f6be46;
+  --md-sys-color-surface-dim: #e1d9d0;
+  --md-sys-color-surface-bright: #fff8f2;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #fbf2e9;
+  --md-sys-color-surface-container: #f5ede4;
+  --md-sys-color-surface-container-high: #efe7de;
+  --md-sys-color-surface-container-highest: #e9e1d9
+}
+</style><link rel="stylesheet" href="../assets/material-style.css"/></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar"><div class="tsd-toolbar-contents container"><a href="../index.html" class="title">KQLX - v1.0.0-beta.1</a><div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="検索"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="検索"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="theme_search_placeholder" maxLength="100"/><ul role="listbox" id="tsd-search-results"></ul><div id="tsd-search-status" aria-live="polite" aria-atomic="true"><div>検索インデックスを準備しています...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="メニュー"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header><div class="container container-main"><div class="col-content"><div class="tsd-page-title"><ul class="tsd-breadcrumb" aria-label="Breadcrumb"><li><a href="" aria-current="page">使い方</a></li></ul></div><div class="tsd-panel tsd-typography"><h1 id="使い方" class="tsd-anchor-link">使い方<a href="#使い方" aria-label="パーマリンク" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<p>クエリの書き方は <a href="%E3%82%AF%E3%82%A8%E3%83%AA%E3%81%AE%E6%96%87%E6%B3%95.html">クエリの文法</a> を参照してください。</p>
+<h2 id="手元のレコードを絞り込む" class="tsd-anchor-link">手元のレコードを絞り込む<a href="#手元のレコードを絞り込む" aria-label="パーマリンク" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="ts"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">filter</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;kqlx&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-5">result</span><span class="hl-1"> = </span><span class="hl-7">filter</span><span class="hl-1">(</span><span class="hl-3">&#39;状態 in (&quot;販売中&quot;) and 在庫数 &lt; 発注点 order by $id desc&#39;</span><span class="hl-1">, </span><span class="hl-2">records</span><span class="hl-1">);</span>
+</code><button type="button">コピー</button></pre>
+
+<p>レコードは、Kintone の REST API や JavaScript API の形（<code>{ 在庫数: { type, value } }</code>）のままでも、値だけの形（<code>{ 在庫数: 3 }</code>）でも渡せます。
+値だけの形のときは、フィールドの型も渡します（「フィールドの型を渡す」を参照）。</p>
+<p>1 件だけを判定するときは <code>match</code> を使います。</p>
+<h2 id="外の値と比べる" class="tsd-anchor-link">外の値と比べる<a href="#外の値と比べる" aria-label="パーマリンク" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p><code>:</code> で始まる名前は、外から渡す値です。判定しているレコードとは関係しません。</p>
+<pre><code class="ts"><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-5">context</span><span class="hl-1"> = { </span><span class="hl-2">variables:</span><span class="hl-1"> { </span><span class="hl-2">RECORD:</span><span class="hl-1"> </span><span class="hl-2">kintone</span><span class="hl-1">.</span><span class="hl-2">app</span><span class="hl-1">.</span><span class="hl-2">record</span><span class="hl-1">.</span><span class="hl-7">get</span><span class="hl-1">().</span><span class="hl-2">record</span><span class="hl-1"> } };</span><br/><br/><span class="hl-7">filter</span><span class="hl-1">(</span><span class="hl-3">&quot;在庫数 &lt; :RECORD.基準数&quot;</span><span class="hl-1">, </span><span class="hl-2">records</span><span class="hl-1">, </span><span class="hl-2">context</span><span class="hl-1">); </span><span class="hl-6">// 開いているレコードの基準数と比べる</span><br/><span class="hl-7">filter</span><span class="hl-1">(</span><span class="hl-3">&quot;在庫数 &lt; 基準数&quot;</span><span class="hl-1">, </span><span class="hl-2">records</span><span class="hl-1">);                  </span><span class="hl-6">// 判定しているレコードの基準数と比べる</span>
+</code><button type="button">コピー</button></pre>
+
+<p>計算した値を使いたいときは、関数を定義します。引数にはフィールドも書けます。</p>
+<pre><code class="ts"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">defineFunction</span><span class="hl-1">, </span><span class="hl-2">filter</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;kqlx&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-5">functions</span><span class="hl-1"> = {</span><br/><span class="hl-1">  </span><span class="hl-2">HALF:</span><span class="hl-1"> </span><span class="hl-7">defineFunction</span><span class="hl-1">({</span><br/><span class="hl-1">    </span><span class="hl-2">params:</span><span class="hl-1"> [{ </span><span class="hl-2">name:</span><span class="hl-1"> </span><span class="hl-3">&quot;value&quot;</span><span class="hl-1">, </span><span class="hl-2">type:</span><span class="hl-1"> </span><span class="hl-3">&quot;number&quot;</span><span class="hl-1"> }],</span><br/><span class="hl-1">    </span><span class="hl-7">impl</span><span class="hl-2">:</span><span class="hl-1"> </span><span class="hl-2">value</span><span class="hl-1"> </span><span class="hl-4">=&gt;</span><span class="hl-1"> </span><span class="hl-7">Number</span><span class="hl-1">(</span><span class="hl-2">value</span><span class="hl-1">) / </span><span class="hl-8">2</span><span class="hl-1">,</span><br/><span class="hl-1">  }),</span><br/><span class="hl-1">};</span><br/><br/><span class="hl-7">filter</span><span class="hl-1">(</span><span class="hl-3">&quot;在庫数 &lt; :HALF(発注点)&quot;</span><span class="hl-1">, </span><span class="hl-2">records</span><span class="hl-1">, { </span><span class="hl-2">functions</span><span class="hl-1"> });</span>
+</code><button type="button">コピー</button></pre>
+
+<p>開いているレコードの値が未選択（空）のときは、「未選択のもの」に一致する条件になります。</p>
+<h2 id="kintone-から取得してから絞り込む" class="tsd-anchor-link">Kintone から取得してから絞り込む<a href="#kintone-から取得してから絞り込む" aria-label="パーマリンク" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p><code>toPrefilter</code> は、クエリのうち Kintone で絞れる条件だけを取り出します。
+そのクエリで全件を取得し、元のクエリと一緒に <code>filter</code> に渡すと、残りの条件・並び順・件数が適用されます。</p>
+<pre><code class="ts"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">toPrefilter</span><span class="hl-1">, </span><span class="hl-2">filter</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;kqlx&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-4">const</span><span class="hl-1"> { </span><span class="hl-5">query</span><span class="hl-1">, </span><span class="hl-5">fields</span><span class="hl-1"> } = </span><span class="hl-7">toPrefilter</span><span class="hl-1">(</span><span class="hl-2">src</span><span class="hl-1">, </span><span class="hl-2">context</span><span class="hl-1">);</span><br/><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-5">fetched</span><span class="hl-1"> = </span><span class="hl-0">await</span><span class="hl-1"> </span><span class="hl-7">getAllRecords</span><span class="hl-1">(</span><span class="hl-2">query</span><span class="hl-1">, </span><span class="hl-2">fields</span><span class="hl-1">); </span><span class="hl-6">// 全件の取得は利用する側で行う</span><br/><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-5">result</span><span class="hl-1"> = </span><span class="hl-7">filter</span><span class="hl-1">(</span><span class="hl-2">src</span><span class="hl-1">, </span><span class="hl-2">fetched</span><span class="hl-1">, </span><span class="hl-2">context</span><span class="hl-1">);</span>
+</code><button type="button">コピー</button></pre>
+
+<p><code>toPrefilter</code> のクエリには <code>order by</code>・<code>limit</code>・<code>offset</code> が入りません。<code>$id</code> で区切りながら全件を取得できます。
+<code>or</code> を含むことがあるので、条件を足すときは括弧で囲みます。</p>
+<pre><code class="ts"><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-5">condition</span><span class="hl-1"> = </span><span class="hl-2">query</span><span class="hl-1"> ? </span><span class="hl-3">`(</span><span class="hl-4">${</span><span class="hl-2">query</span><span class="hl-4">}</span><span class="hl-3">) and `</span><span class="hl-1"> : </span><span class="hl-3">&quot;&quot;</span><span class="hl-1">;</span><br/><span class="hl-6">// lastId を前回の最後の $id に変えながら、500 件に満たなくなるまで繰り返す</span><br/><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-5">page</span><span class="hl-1"> = </span><span class="hl-3">`</span><span class="hl-4">${</span><span class="hl-2">condition</span><span class="hl-4">}</span><span class="hl-3">$id &gt; </span><span class="hl-4">${</span><span class="hl-2">lastId</span><span class="hl-4">}</span><span class="hl-3"> order by $id asc limit 500`</span><span class="hl-1">;</span>
+</code><button type="button">コピー</button></pre>
+
+<p>関連レコードのフィールド（<code>会社.名前</code>）は、取得したレコードに値が入っていないので、手元では判定できません。
+<code>toPrefilter</code> のクエリで取得したレコードなら、<code>prefiltered: true</code> を渡すと、Kintone で判定済みの条件を判定し直しません。</p>
+<pre><code class="ts"><span class="hl-7">filter</span><span class="hl-1">(</span><span class="hl-2">src</span><span class="hl-1">, </span><span class="hl-2">fetched</span><span class="hl-1">, </span><span class="hl-2">context</span><span class="hl-1">, { </span><span class="hl-2">prefiltered:</span><span class="hl-1"> </span><span class="hl-4">true</span><span class="hl-1"> });</span>
+</code><button type="button">コピー</button></pre>
+
+<h2 id="すべて-kintone-に任せる" class="tsd-anchor-link">すべて Kintone に任せる<a href="#すべて-kintone-に任せる" aria-label="パーマリンク" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="ts"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">toKintoneQuery</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;kqlx&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-7">toKintoneQuery</span><span class="hl-1">(</span><span class="hl-3">&quot;在庫数 &lt; :RECORD.基準数 order by $id desc limit 10&quot;</span><span class="hl-1">, </span><span class="hl-2">context</span><span class="hl-1">);</span><br/><span class="hl-6">// → &quot;在庫数 &lt; 5 order by $id desc limit 10&quot;</span>
+</code><button type="button">コピー</button></pre>
+
+<p>手元でしか判定できない条件（<code>在庫数 &lt; 発注点</code> など）があると、エラーになります。</p>
+<h2 id="入力されたクエリを確かめる" class="tsd-anchor-link">入力されたクエリを確かめる<a href="#入力されたクエリを確かめる" aria-label="パーマリンク" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>プラグインの設定画面などで、保存する前にクエリを確かめられます。誤りがあっても例外は投げません。</p>
+<pre><code class="ts"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">diagnose</span><span class="hl-1">, </span><span class="hl-2">analyze</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;kqlx&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-5">problems</span><span class="hl-1"> = </span><span class="hl-7">diagnose</span><span class="hl-1">(</span><span class="hl-2">input</span><span class="hl-1">, { </span><span class="hl-2">variables:</span><span class="hl-1"> [</span><span class="hl-3">&quot;RECORD&quot;</span><span class="hl-1">], </span><span class="hl-2">functions</span><span class="hl-1">, </span><span class="hl-2">fields</span><span class="hl-1"> });</span><br/><span class="hl-0">for</span><span class="hl-1"> (</span><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-5">p</span><span class="hl-1"> </span><span class="hl-4">of</span><span class="hl-1"> </span><span class="hl-2">problems</span><span class="hl-1">) {</span><br/><span class="hl-1">  </span><span class="hl-2">console</span><span class="hl-1">.</span><span class="hl-7">log</span><span class="hl-1">(</span><span class="hl-2">p</span><span class="hl-1">.</span><span class="hl-2">message</span><span class="hl-1">, </span><span class="hl-2">p</span><span class="hl-1">.</span><span class="hl-2">span</span><span class="hl-1">); </span><span class="hl-6">// 説明と、クエリの中の位置</span><br/><span class="hl-1">}</span><br/><br/><span class="hl-7">analyze</span><span class="hl-1">(</span><span class="hl-2">input</span><span class="hl-1">).</span><span class="hl-2">level</span><span class="hl-1">; </span><span class="hl-6">// Kintone に渡せるか（&quot;kintone&quot; / &quot;bindable&quot; / &quot;local&quot;）</span>
+</code><button type="button">コピー</button></pre>
+
+<p>フィールドコードの書き間違いは、<code>fields</code> を渡した <code>diagnose</code> で見つかります。<code>filter</code> などではエラーにならず、空のフィールドとして扱われるので、先に確かめておくと安心です。</p>
+<p>クエリは<strong>文字列のまま</strong>保存し、実行するときに <code>filter</code> などへ渡します。
+文法の互換性のない変更に備えて、<code>GRAMMAR_VERSION</code> も一緒に保存しておくと安心です。</p>
+<h2 id="フィールドの型を渡す" class="tsd-anchor-link">フィールドの型を渡す<a href="#フィールドの型を渡す" aria-label="パーマリンク" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>比べ方と、使える演算子・関数は、フィールドの型で決まります。
+レコードの値に型が付いていれば（<code>{ type, value }</code>）、それを使います。値だけの形のときは、<code>fields</code> で渡します。</p>
+<pre><code class="ts"><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-5">fields</span><span class="hl-1"> = {</span><br/><span class="hl-1">  </span><span class="hl-2">状態:</span><span class="hl-1"> { </span><span class="hl-2">type:</span><span class="hl-1"> </span><span class="hl-3">&quot;DROP_DOWN&quot;</span><span class="hl-1"> },</span><br/><span class="hl-1">  </span><span class="hl-2">在庫数:</span><span class="hl-1"> { </span><span class="hl-2">type:</span><span class="hl-1"> </span><span class="hl-3">&quot;NUMBER&quot;</span><span class="hl-1"> },</span><br/><span class="hl-1">  </span><span class="hl-2">品名:</span><span class="hl-1"> { </span><span class="hl-2">type:</span><span class="hl-1"> </span><span class="hl-3">&quot;SINGLE_LINE_TEXT&quot;</span><span class="hl-1">, </span><span class="hl-2">subtable:</span><span class="hl-1"> </span><span class="hl-4">true</span><span class="hl-1"> }, </span><span class="hl-6">// テーブル内のフィールド</span><br/><span class="hl-1">};</span><br/><br/><span class="hl-7">filter</span><span class="hl-1">(</span><span class="hl-3">&#39;状態 in (&quot;販売中&quot;) and 在庫数 &gt; 10&#39;</span><span class="hl-1">, </span><span class="hl-2">flatRecords</span><span class="hl-1">, { </span><span class="hl-2">fields</span><span class="hl-1"> });</span>
+</code><button type="button">コピー</button></pre>
+
+<p>キーは、クエリに書く名前のままです（関連レコードなら <code>会社.名前</code>）。
+計算フィールドは、表示形式も <code>format</code> で渡します（<code>{ type: &quot;CALC&quot;, format: &quot;DATE&quot; }</code>）。渡さなければ数値として扱います。
+フォームの定義（<code>kintone.app.getFormFields()</code> の結果など）からこの形にするのは、利用する側で行います。</p>
+<p>型ごとに使える演算子と関数は、<code>capabilitiesOf</code> で調べられます。設定画面で、選んだフィールドに合う演算子だけを出すのに使えます。</p>
+<pre><code class="ts"><span class="hl-7">capabilitiesOf</span><span class="hl-1">(</span><span class="hl-3">&quot;DROP_DOWN&quot;</span><span class="hl-1">)?.</span><span class="hl-2">operators</span><span class="hl-1">;</span><br/><span class="hl-6">// → [&quot;in&quot;,&quot;not in&quot;]</span>
+</code><button type="button">コピー</button></pre>
+
+<h2 id="型の扱いを変える" class="tsd-anchor-link">型の扱いを変える<a href="#型の扱いを変える" aria-label="パーマリンク" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>既定では、型に合わない演算子（<code>ドロップダウン = &quot;A&quot;</code> など）は Kintone と同じくエラーになります。
+変えたいときは、<code>Kqlx</code> のインスタンスを作って使います。</p>
+<pre><code class="ts"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">Kqlx</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;kqlx&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-5">kqlx</span><span class="hl-1"> = </span><span class="hl-4">new</span><span class="hl-1"> </span><span class="hl-7">Kqlx</span><span class="hl-1">({ </span><span class="hl-2">typeMismatch:</span><span class="hl-1"> </span><span class="hl-3">&quot;allow&quot;</span><span class="hl-1">, </span><span class="hl-2">unknownType:</span><span class="hl-1"> </span><span class="hl-3">&quot;infer&quot;</span><span class="hl-1"> });</span><br/><span class="hl-2">kqlx</span><span class="hl-1">.</span><span class="hl-7">filter</span><span class="hl-1">(</span><span class="hl-2">src</span><span class="hl-1">, </span><span class="hl-2">records</span><span class="hl-1">, </span><span class="hl-2">context</span><span class="hl-1">);</span>
+</code><button type="button">コピー</button></pre>
+
+<table>
+<thead>
+<tr>
+<th>オプション</th>
+<th>既定</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>typeMismatch</code></td>
+<td><code>&quot;error&quot;</code></td>
+<td>型に合わない演算子・関数の扱い。<code>&quot;allow&quot;</code> なら、そのまま手元で判定する。<code>fields</code> で型を渡していれば、その条件は Kintone に渡さない</td>
+</tr>
+<tr>
+<td><code>unknownType</code></td>
+<td><code>&quot;text&quot;</code></td>
+<td>型が分からない値の扱い。<code>&quot;text&quot;</code> は文字列（1行）とみなす。<code>&quot;infer&quot;</code> は見た目から比べ方を決める</td>
+</tr>
+</tbody>
+</table>
+<h2 id="エラー" class="tsd-anchor-link">エラー<a href="#エラー" aria-label="パーマリンク" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>エラーはすべて <code>KqlxError</code> です。<code>code</code> で種類を、<code>span</code> でクエリの中の位置を判別できます。</p>
+<h2 id="ブラウザで直接使う" class="tsd-anchor-link">ブラウザで直接使う<a href="#ブラウザで直接使う" aria-label="パーマリンク" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p><code>dist/kqlx.min.js</code> を読み込むと、<code>window.KQLX</code> に関数が入ります。</p>
+<pre><code class="js"><span class="hl-5">KQLX</span><span class="hl-1">.</span><span class="hl-7">filter</span><span class="hl-1">(</span><span class="hl-3">&#39;状態 in (&quot;販売中&quot;)&#39;</span><span class="hl-1">, </span><span class="hl-2">records</span><span class="hl-1">);</span>
+</code><button type="button">コピー</button></pre>
+
+</div></div><div class="col-sidebar"><div class="page-menu"><div class="tsd-navigation settings"><details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg><h3>テーマ設定</h3></summary><div class="tsd-accordion-details"><div class="tsd-filter-visibility"><span class="settings-label">メンバーの可視性</span><ul id="tsd-filter-options"><li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>保護</span></label></li><li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>継承</span></label></li></ul></div><div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">配色</label><select id="tsd-theme"><option value="os">自動</option><option value="light">ライト</option><option value="dark">ダーク</option></select></div></div></details></div><details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg><h3>このページ</h3></summary><div class="tsd-accordion-details"><a href="#使い方"><span>使い方</span></a><ul><li><a href="#手元のレコードを絞り込む"><span>手元のレコードを絞り込む</span></a></li><li><a href="#外の値と比べる"><span>外の値と比べる</span></a></li><li><a href="#kintone-から取得してから絞り込む"><span>Kintone から取得してから絞り込む</span></a></li><li><a href="#すべて-kintone-に任せる"><span>すべて <wbr/>Kintone に任せる</span></a></li><li><a href="#入力されたクエリを確かめる"><span>入力されたクエリを確かめる</span></a></li><li><a href="#フィールドの型を渡す"><span>フィールドの型を渡す</span></a></li><li><a href="#型の扱いを変える"><span>型の扱いを変える</span></a></li><li><a href="#エラー"><span>エラー</span></a></li><li><a href="#ブラウザで直接使う"><span>ブラウザで直接使う</span></a></li></ul></div></details></div><div class="site-menu"><nav class="tsd-navigation"><a href="../modules.html">KQLX - v1.0.0-beta.1</a><ul class="tsd-small-nested-navigation" id="tsd-nav-container"><li>読み込み中...</li></ul></nav></div></div></div><footer><p class="tsd-generator"><a href="https://typedoc.org/" target="_blank">TypeDoc</a>を使用して生成</p><p>© 2026 wv-sumichan</p></footer><div class="overlay"></div><script>
+          try {
+            const generateLinkElement = document.querySelector(".tsd-generator a");
+            const link = document.createElement("a");
+            Object.assign(link, {
+              href: "https://github.com/dmnsgn/typedoc-material-theme",
+              target: "_blank",
+              rel: "noreferrer",
+              innerText: "typedoc-material-theme."
+            });
+            generateLinkElement.insertAdjacentElement("afterend", link);
+            generateLinkElement.insertAdjacentText("afterend", " with ");
+          } catch (error) {
+
+          }
+        </script></body></html>

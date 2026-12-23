@@ -1,0 +1,683 @@
+<!DOCTYPE html><html class="default" lang="ja" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>クエリの文法 | KQLX - v1.0.0-beta.1</title><meta name="description" content="Documentation for KQLX"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --md-sys-color-primary: #f6be46;
+    --md-sys-color-on-primary: #412d00;
+    --md-sys-color-primary-container: #5d4200;
+    --md-sys-color-on-primary-container: #ffdea3;
+    --md-sys-color-secondary: #d9c4a0;
+    --md-sys-color-on-secondary: #3b2f15;
+    --md-sys-color-secondary-container: #53452a;
+    --md-sys-color-on-secondary-container: #f6e0bb;
+    --md-sys-color-tertiary: #b2cfa8;
+    --md-sys-color-on-tertiary: #1e361a;
+    --md-sys-color-tertiary-container: #344d2f;
+    --md-sys-color-on-tertiary-container: #cdebc2;
+    --md-sys-color-error: #ffb4ab;
+    --md-sys-color-on-error: #690005;
+    --md-sys-color-error-container: #93000a;
+    --md-sys-color-on-error-container: #ffb4ab;
+    --md-sys-color-background: #1e1b16;
+    --md-sys-color-on-background: #e9e1d9;
+    --md-sys-color-surface: #1e1b16;
+    --md-sys-color-on-surface: #e9e1d9;
+    --md-sys-color-surface-variant: #4e4639;
+    --md-sys-color-on-surface-variant: #d1c5b4;
+    --md-sys-color-outline: #9a8f80;
+    --md-sys-color-outline-variant: #4e4639;
+    --md-sys-color-shadow: #000000;
+    --md-sys-color-scrim: #000000;
+    --md-sys-color-inverse-surface: #e9e1d9;
+    --md-sys-color-inverse-on-surface: #34302a;
+    --md-sys-color-inverse-primary: #7a5900;
+    --md-sys-color-surface-dim: #16130e;
+    --md-sys-color-surface-bright: #3d3933;
+    --md-sys-color-surface-container-lowest: #110e09;
+    --md-sys-color-surface-container-low: #1e1b16;
+    --md-sys-color-surface-container: #221f1a;
+    --md-sys-color-surface-container-high: #2d2924;
+    --md-sys-color-surface-container-highest: #38342e
+  }
+}
+:root[data-theme="dark"] {
+  --md-sys-color-primary: #f6be46;
+  --md-sys-color-on-primary: #412d00;
+  --md-sys-color-primary-container: #5d4200;
+  --md-sys-color-on-primary-container: #ffdea3;
+  --md-sys-color-secondary: #d9c4a0;
+  --md-sys-color-on-secondary: #3b2f15;
+  --md-sys-color-secondary-container: #53452a;
+  --md-sys-color-on-secondary-container: #f6e0bb;
+  --md-sys-color-tertiary: #b2cfa8;
+  --md-sys-color-on-tertiary: #1e361a;
+  --md-sys-color-tertiary-container: #344d2f;
+  --md-sys-color-on-tertiary-container: #cdebc2;
+  --md-sys-color-error: #ffb4ab;
+  --md-sys-color-on-error: #690005;
+  --md-sys-color-error-container: #93000a;
+  --md-sys-color-on-error-container: #ffb4ab;
+  --md-sys-color-background: #1e1b16;
+  --md-sys-color-on-background: #e9e1d9;
+  --md-sys-color-surface: #1e1b16;
+  --md-sys-color-on-surface: #e9e1d9;
+  --md-sys-color-surface-variant: #4e4639;
+  --md-sys-color-on-surface-variant: #d1c5b4;
+  --md-sys-color-outline: #9a8f80;
+  --md-sys-color-outline-variant: #4e4639;
+  --md-sys-color-shadow: #000000;
+  --md-sys-color-scrim: #000000;
+  --md-sys-color-inverse-surface: #e9e1d9;
+  --md-sys-color-inverse-on-surface: #34302a;
+  --md-sys-color-inverse-primary: #7a5900;
+  --md-sys-color-surface-dim: #16130e;
+  --md-sys-color-surface-bright: #3d3933;
+  --md-sys-color-surface-container-lowest: #110e09;
+  --md-sys-color-surface-container-low: #1e1b16;
+  --md-sys-color-surface-container: #221f1a;
+  --md-sys-color-surface-container-high: #2d2924;
+  --md-sys-color-surface-container-highest: #38342e
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --md-sys-color-primary: #7a5900;
+    --md-sys-color-on-primary: #ffffff;
+    --md-sys-color-primary-container: #ffdea3;
+    --md-sys-color-on-primary-container: #261900;
+    --md-sys-color-secondary: #6c5c3f;
+    --md-sys-color-on-secondary: #ffffff;
+    --md-sys-color-secondary-container: #f6e0bb;
+    --md-sys-color-on-secondary-container: #251a04;
+    --md-sys-color-tertiary: #4b6545;
+    --md-sys-color-on-tertiary: #ffffff;
+    --md-sys-color-tertiary-container: #cdebc2;
+    --md-sys-color-on-tertiary-container: #092007;
+    --md-sys-color-error: #ba1a1a;
+    --md-sys-color-on-error: #ffffff;
+    --md-sys-color-error-container: #ffdad6;
+    --md-sys-color-on-error-container: #410002;
+    --md-sys-color-background: #fffbff;
+    --md-sys-color-on-background: #1e1b16;
+    --md-sys-color-surface: #fffbff;
+    --md-sys-color-on-surface: #1e1b16;
+    --md-sys-color-surface-variant: #ede1cf;
+    --md-sys-color-on-surface-variant: #4e4639;
+    --md-sys-color-outline: #7f7667;
+    --md-sys-color-outline-variant: #d1c5b4;
+    --md-sys-color-shadow: #000000;
+    --md-sys-color-scrim: #000000;
+    --md-sys-color-inverse-surface: #34302a;
+    --md-sys-color-inverse-on-surface: #f8efe7;
+    --md-sys-color-inverse-primary: #f6be46;
+    --md-sys-color-surface-dim: #e1d9d0;
+    --md-sys-color-surface-bright: #fff8f2;
+    --md-sys-color-surface-container-lowest: #ffffff;
+    --md-sys-color-surface-container-low: #fbf2e9;
+    --md-sys-color-surface-container: #f5ede4;
+    --md-sys-color-surface-container-high: #efe7de;
+    --md-sys-color-surface-container-highest: #e9e1d9
+  }
+}
+:root[data-theme="light"] {
+  --md-sys-color-primary: #7a5900;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #ffdea3;
+  --md-sys-color-on-primary-container: #261900;
+  --md-sys-color-secondary: #6c5c3f;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #f6e0bb;
+  --md-sys-color-on-secondary-container: #251a04;
+  --md-sys-color-tertiary: #4b6545;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #cdebc2;
+  --md-sys-color-on-tertiary-container: #092007;
+  --md-sys-color-error: #ba1a1a;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #ffdad6;
+  --md-sys-color-on-error-container: #410002;
+  --md-sys-color-background: #fffbff;
+  --md-sys-color-on-background: #1e1b16;
+  --md-sys-color-surface: #fffbff;
+  --md-sys-color-on-surface: #1e1b16;
+  --md-sys-color-surface-variant: #ede1cf;
+  --md-sys-color-on-surface-variant: #4e4639;
+  --md-sys-color-outline: #7f7667;
+  --md-sys-color-outline-variant: #d1c5b4;
+  --md-sys-color-shadow: #000000;
+  --md-sys-color-scrim: #000000;
+  --md-sys-color-inverse-surface: #34302a;
+  --md-sys-color-inverse-on-surface: #f8efe7;
+  --md-sys-color-inverse-primary: #f6be46;
+  --md-sys-color-surface-dim: #e1d9d0;
+  --md-sys-color-surface-bright: #fff8f2;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #fbf2e9;
+  --md-sys-color-surface-container: #f5ede4;
+  --md-sys-color-surface-container-high: #efe7de;
+  --md-sys-color-surface-container-highest: #e9e1d9
+}
+</style><link rel="stylesheet" href="../assets/material-style.css"/></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar"><div class="tsd-toolbar-contents container"><a href="../index.html" class="title">KQLX - v1.0.0-beta.1</a><div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="検索"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="検索"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="theme_search_placeholder" maxLength="100"/><ul role="listbox" id="tsd-search-results"></ul><div id="tsd-search-status" aria-live="polite" aria-atomic="true"><div>検索インデックスを準備しています...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="メニュー"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header><div class="container container-main"><div class="col-content"><div class="tsd-page-title"><ul class="tsd-breadcrumb" aria-label="Breadcrumb"><li><a href="" aria-current="page">クエリの文法</a></li></ul></div><div class="tsd-panel tsd-typography"><h1 id="クエリの文法" class="tsd-anchor-link">クエリの文法<a href="#クエリの文法" aria-label="パーマリンク" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<p>KQLX のクエリは、Kintone のクエリの文法に、いくつかの書き方を足したものです。
+Kintone のクエリは、そのまま使えます。</p>
+<h2 id="全体の形" class="tsd-anchor-link">全体の形<a href="#全体の形" aria-label="パーマリンク" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>条件、並び順、件数の順に書きます。どれも省略できます。</p>
+<pre><code class="text">状態 in (&quot;販売中&quot;) and 在庫数 &lt; 10 order by 在庫数 asc limit 20 offset 40
+</code><button type="button">コピー</button></pre>
+
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>書き方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>条件</td>
+<td><code>在庫数 &lt; 10</code> のような条件を、<code>and</code> と <code>or</code> でつなぐ</td>
+</tr>
+<tr>
+<td>並び順</td>
+<td><code>order by フィールド asc</code>（昇順）か <code>desc</code>（降順）。<code>,</code> で区切って複数書ける</td>
+</tr>
+<tr>
+<td>件数</td>
+<td><code>limit 件数</code>、<code>offset 読み飛ばす件数</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>order by</code>、<code>limit</code>、<code>offset</code> は、この順番で書きます。</p>
+<h2 id="条件" class="tsd-anchor-link">条件<a href="#条件" aria-label="パーマリンク" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<h3 id="演算子" class="tsd-anchor-link">演算子<a href="#演算子" aria-label="パーマリンク" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<table>
+<thead>
+<tr>
+<th>演算子</th>
+<th>意味</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=</code> <code>!=</code></td>
+<td>等しい、等しくない</td>
+<td><code>在庫数 = 10</code></td>
+</tr>
+<tr>
+<td><code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code></td>
+<td>大小の比較</td>
+<td><code>納期 &lt;= TODAY()</code></td>
+</tr>
+<tr>
+<td><code>in</code> <code>not in</code></td>
+<td>どれかに一致する、どれにも一致しない</td>
+<td><code>状態 in (&quot;販売中&quot;, &quot;予約&quot;)</code></td>
+</tr>
+<tr>
+<td><code>like</code> <code>not like</code></td>
+<td>キーワードを含む、含まない（単語の検索）</td>
+<td><code>商品名 like &quot;ジュース&quot;</code></td>
+</tr>
+<tr>
+<td><code>is empty</code> <code>is not empty</code></td>
+<td>空である、空でない</td>
+<td><code>備考 is empty</code></td>
+</tr>
+</tbody>
+</table>
+<p>使える演算子は、フィールドの型で決まります（「フィールドの型ごとの決まり」を参照）。</p>
+<h3 id="and-と-or" class="tsd-anchor-link">and と or<a href="#and-と-or" aria-label="パーマリンク" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p><code>and</code> は <code>or</code> より先に結び付きます。順番を変えたいときは、括弧で囲みます。</p>
+<pre><code class="text">状態 in (&quot;販売中&quot;) and (在庫数 &lt; 10 or 納期 &lt; TODAY())
+</code><button type="button">コピー</button></pre>
+
+<h2 id="値の書き方" class="tsd-anchor-link">値の書き方<a href="#値の書き方" aria-label="パーマリンク" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<table>
+<thead>
+<tr>
+<th>値</th>
+<th>書き方</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文字列</td>
+<td>二重引用符で囲む</td>
+<td><code>&quot;販売中&quot;</code></td>
+</tr>
+<tr>
+<td>数値</td>
+<td>そのまま書く。引用符で囲んでもよい</td>
+<td><code>10</code>、<code>-1.5</code>、<code>&quot;10&quot;</code></td>
+</tr>
+<tr>
+<td>日付</td>
+<td>引用符で囲む</td>
+<td><code>&quot;2026-12-24&quot;</code></td>
+</tr>
+<tr>
+<td>時刻</td>
+<td>引用符で囲む</td>
+<td><code>&quot;09:30&quot;</code></td>
+</tr>
+<tr>
+<td>日時</td>
+<td>引用符で囲み、タイムゾーンも書く</td>
+<td><code>&quot;2026-12-24T09:30:00+09:00&quot;</code></td>
+</tr>
+<tr>
+<td>未選択</td>
+<td>空の文字列</td>
+<td><code>担当者 in (&quot;&quot;)</code></td>
+</tr>
+</tbody>
+</table>
+<p>文字列の中の二重引用符は <code>\&quot;</code>、バックスラッシュは <code>\\</code> と書きます。ほかに、JSON と同じエスケープ（<code>\n</code>、<code>\t</code>、<code>\u0041</code> など）を使えます。</p>
+<h2 id="フィールドの指定" class="tsd-anchor-link">フィールドの指定<a href="#フィールドの指定" aria-label="パーマリンク" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>フィールドコードをそのまま書きます。</p>
+<table>
+<thead>
+<tr>
+<th>対象</th>
+<th>書き方</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>通常のフィールド</td>
+<td>フィールドコード</td>
+<td><code>在庫数</code></td>
+</tr>
+<tr>
+<td>レコード ID</td>
+<td><code>$id</code></td>
+<td><code>$id &gt; 100</code></td>
+</tr>
+<tr>
+<td>テーブル内のフィールド</td>
+<td>フィールドコードだけ（テーブルのコードは書かない）。<code>=</code> の代わりに <code>in</code> を使う</td>
+<td><code>品名 in (&quot;りんご&quot;)</code></td>
+</tr>
+<tr>
+<td>関連レコードのフィールド</td>
+<td>関連レコード一覧のコードと <code>.</code> でつなぐ。<code>=</code> の代わりに <code>in</code> を使う</td>
+<td><code>会社.名前 in (&quot;サイボウズ&quot;)</code></td>
+</tr>
+</tbody>
+</table>
+<p>同じテーブルのフィールドを使った条件は、<strong>同じ行</strong>ですべてを満たすときに一致します。</p>
+<h2 id="関数" class="tsd-anchor-link">関数<a href="#関数" aria-label="パーマリンク" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<h3 id="日付の関数" class="tsd-anchor-link">日付の関数<a href="#日付の関数" aria-label="パーマリンク" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<table>
+<thead>
+<tr>
+<th>関数</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NOW()</code></td>
+<td>現在の日時</td>
+</tr>
+<tr>
+<td><code>TODAY()</code>、<code>YESTERDAY()</code>、<code>TOMORROW()</code></td>
+<td>今日、昨日、明日</td>
+</tr>
+<tr>
+<td><code>FROM_TODAY(数, 単位)</code></td>
+<td>今日から数えた日。単位は <code>DAYS</code>、<code>WEEKS</code>、<code>MONTHS</code>、<code>YEARS</code>。過去は負の数</td>
+</tr>
+<tr>
+<td><code>THIS_WEEK()</code>、<code>LAST_WEEK()</code>、<code>NEXT_WEEK()</code></td>
+<td>今週、先週、来週。<code>THIS_WEEK(MONDAY)</code> のように曜日を指定できる</td>
+</tr>
+<tr>
+<td><code>THIS_MONTH()</code>、<code>LAST_MONTH()</code>、<code>NEXT_MONTH()</code></td>
+<td>今月、先月、来月。<code>THIS_MONTH(10)</code> のように日を、<code>THIS_MONTH(LAST)</code> で末日を指定できる</td>
+</tr>
+<tr>
+<td><code>THIS_YEAR()</code>、<code>LAST_YEAR()</code>、<code>NEXT_YEAR()</code></td>
+<td>今年、昨年、来年</td>
+</tr>
+</tbody>
+</table>
+<p><code>納期 = THIS_MONTH()</code> は「今月のどこかの日」に一致します。</p>
+<h3 id="利用者の関数" class="tsd-anchor-link">利用者の関数<a href="#利用者の関数" aria-label="パーマリンク" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<table>
+<thead>
+<tr>
+<th>関数</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LOGINUSER()</code></td>
+<td>使っている人</td>
+</tr>
+<tr>
+<td><code>PRIMARY_ORGANIZATION()</code></td>
+<td>使っている人の優先する組織</td>
+</tr>
+</tbody>
+</table>
+<p>手元で判定するときは、値をコンテキストの <code>loginUser</code>、<code>primaryOrganization</code> で渡します。</p>
+<h2 id="kqlx-で足した書き方" class="tsd-anchor-link">KQLX で足した書き方<a href="#kqlx-で足した書き方" aria-label="パーマリンク" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Kintone のクエリには無い書き方です。<code>@</code> で始まる名前は KQLX が用意したもの、<code>:</code> で始まる名前は利用する側が渡すものです。</p>
+<table>
+<thead>
+<tr>
+<th>書き方</th>
+<th>意味</th>
+<th>例</th>
+<th>Kintone に渡せるか</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>フィールド同士の比較</td>
+<td>同じレコードの 2 つのフィールドを比べる</td>
+<td><code>在庫数 &lt; 発注点</code></td>
+<td>渡せない</td>
+</tr>
+<tr>
+<td><code>:名前</code></td>
+<td>外から渡す値</td>
+<td><code>在庫数 &lt; :基準</code></td>
+<td>値を埋め込んで渡せる</td>
+</tr>
+<tr>
+<td><code>:名前.フィールド</code></td>
+<td>外から渡すレコードのフィールド</td>
+<td><code>在庫数 &lt; :RECORD.基準数</code></td>
+<td>値を埋め込んで渡せる</td>
+</tr>
+<tr>
+<td><code>:関数名(引数)</code></td>
+<td>利用する側が定義した関数</td>
+<td><code>在庫数 &lt; :HALF(発注点)</code></td>
+<td>引数にフィールドが無ければ渡せる</td>
+</tr>
+<tr>
+<td><code>@contains</code> <code>not @contains</code></td>
+<td>文字列をそのまま含む、含まない（部分一致）</td>
+<td><code>商品名 @contains &quot;ジュ&quot;</code></td>
+<td>渡せない</td>
+</tr>
+</tbody>
+</table>
+<p>渡せない条件があっても、<code>filter</code> で手元で判定できます。</p>
+<h3 id="like-と-contains-の違い" class="tsd-anchor-link">like と @contains の違い<a href="#like-と-contains-の違い" aria-label="パーマリンク" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>like</code></th>
+<th><code>@contains</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>探し方</td>
+<td>単語の検索。英数字は単語全体、日本語は 2 文字以上で一致する</td>
+<td>文字列をそのまま探す</td>
+</tr>
+<tr>
+<td>例：<code>&quot;cy&quot;</code> で「cybozu」を探す</td>
+<td>一致しない</td>
+<td>一致する</td>
+</tr>
+<tr>
+<td>例：<code>&quot;日&quot;</code> で「日本語」を探す</td>
+<td>一致しない</td>
+<td>一致する</td>
+</tr>
+<tr>
+<td>大文字と小文字</td>
+<td>区別しない</td>
+<td>区別しない</td>
+</tr>
+<tr>
+<td>全角と半角</td>
+<td>区別しない</td>
+<td>区別する</td>
+</tr>
+</tbody>
+</table>
+<p><code>like</code> のキーワードに空白を入れると、語が同じ順番で続くところに一致します。</p>
+<h2 id="フィールドの型ごとの決まり" class="tsd-anchor-link">フィールドの型ごとの決まり<a href="#フィールドの型ごとの決まり" aria-label="パーマリンク" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p><code>!=</code>、<code>not in</code>、<code>not like</code>、<code>is not empty</code> は、対になる演算子と同じ型で使えます。</p>
+<table>
+<thead>
+<tr>
+<th>フィールドの型</th>
+<th>使える演算子</th>
+<th style="text-align:center"><code>@contains</code></th>
+<th>使える関数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文字列（1行）</td>
+<td><code>=</code> <code>!=</code>、<code>in</code>、<code>like</code></td>
+<td style="text-align:center">○</td>
+<td>なし</td>
+</tr>
+<tr>
+<td>リンク</td>
+<td><code>=</code> <code>!=</code>、<code>in</code>、<code>like</code></td>
+<td style="text-align:center">○</td>
+<td>なし</td>
+</tr>
+<tr>
+<td>文字列（複数行）</td>
+<td><code>like</code>、<code>is empty</code></td>
+<td style="text-align:center">○</td>
+<td>なし</td>
+</tr>
+<tr>
+<td>リッチエディター</td>
+<td><code>like</code></td>
+<td style="text-align:center">○</td>
+<td>なし</td>
+</tr>
+<tr>
+<td>数値</td>
+<td><code>=</code> <code>!=</code>、<code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code>、<code>in</code></td>
+<td style="text-align:center"></td>
+<td>なし</td>
+</tr>
+<tr>
+<td>計算</td>
+<td><code>=</code> <code>!=</code>、<code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code>、<code>in</code></td>
+<td style="text-align:center"></td>
+<td>なし</td>
+</tr>
+<tr>
+<td>日付</td>
+<td><code>=</code> <code>!=</code>、<code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code></td>
+<td style="text-align:center"></td>
+<td>日付の関数</td>
+</tr>
+<tr>
+<td>時刻</td>
+<td><code>=</code> <code>!=</code>、<code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code></td>
+<td style="text-align:center"></td>
+<td>なし</td>
+</tr>
+<tr>
+<td>日時</td>
+<td><code>=</code> <code>!=</code>、<code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code></td>
+<td style="text-align:center"></td>
+<td>日付の関数</td>
+</tr>
+<tr>
+<td>ドロップダウン</td>
+<td><code>in</code></td>
+<td style="text-align:center"></td>
+<td>なし</td>
+</tr>
+<tr>
+<td>ラジオボタン</td>
+<td><code>in</code></td>
+<td style="text-align:center"></td>
+<td>なし</td>
+</tr>
+<tr>
+<td>チェックボックス</td>
+<td><code>in</code></td>
+<td style="text-align:center"></td>
+<td>なし</td>
+</tr>
+<tr>
+<td>複数選択</td>
+<td><code>in</code></td>
+<td style="text-align:center"></td>
+<td>なし</td>
+</tr>
+<tr>
+<td>添付ファイル</td>
+<td><code>like</code>、<code>is empty</code></td>
+<td style="text-align:center">○</td>
+<td>なし</td>
+</tr>
+<tr>
+<td>ユーザー選択</td>
+<td><code>in</code></td>
+<td style="text-align:center"></td>
+<td><code>LOGINUSER()</code></td>
+</tr>
+<tr>
+<td>組織選択</td>
+<td><code>in</code></td>
+<td style="text-align:center"></td>
+<td><code>PRIMARY_ORGANIZATION()</code></td>
+</tr>
+<tr>
+<td>グループ選択</td>
+<td><code>in</code></td>
+<td style="text-align:center"></td>
+<td>なし</td>
+</tr>
+<tr>
+<td>作成者</td>
+<td><code>in</code></td>
+<td style="text-align:center"></td>
+<td><code>LOGINUSER()</code></td>
+</tr>
+<tr>
+<td>更新者</td>
+<td><code>in</code></td>
+<td style="text-align:center"></td>
+<td><code>LOGINUSER()</code></td>
+</tr>
+<tr>
+<td>作成日時</td>
+<td><code>=</code> <code>!=</code>、<code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code></td>
+<td style="text-align:center"></td>
+<td>日付の関数</td>
+</tr>
+<tr>
+<td>更新日時</td>
+<td><code>=</code> <code>!=</code>、<code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code></td>
+<td style="text-align:center"></td>
+<td>日付の関数</td>
+</tr>
+<tr>
+<td>レコード番号</td>
+<td><code>=</code> <code>!=</code>、<code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code>、<code>in</code></td>
+<td style="text-align:center"></td>
+<td>なし</td>
+</tr>
+<tr>
+<td><code>$id</code></td>
+<td><code>=</code> <code>!=</code>、<code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code>、<code>in</code></td>
+<td style="text-align:center"></td>
+<td>なし</td>
+</tr>
+<tr>
+<td>ステータス</td>
+<td><code>=</code> <code>!=</code>、<code>in</code></td>
+<td style="text-align:center"></td>
+<td>なし</td>
+</tr>
+<tr>
+<td>作業者</td>
+<td><code>in</code></td>
+<td style="text-align:center"></td>
+<td><code>LOGINUSER()</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>計算フィールドは、表示形式が日付・日時なら日付の関数も使えます。手元で判定するときは、表示形式を <code>fields</code> で渡します（<a href="%E4%BD%BF%E3%81%84%E6%96%B9.html">使い方</a> を参照）。</li>
+<li>テーブル内と関連レコードのフィールドは、<code>=</code> と <code>!=</code> の代わりに <code>in</code> と <code>not in</code> を使います。</li>
+<li>選択肢を設定したユーザー選択・組織選択では、関数を使えません。</li>
+</ul>
+<h2 id="間違えやすいところ" class="tsd-anchor-link">間違えやすいところ<a href="#間違えやすいところ" aria-label="パーマリンク" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<table>
+<thead>
+<tr>
+<th>書けない例</th>
+<th>理由</th>
+<th>正しい書き方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>在庫数 &lt; 10 AND 発注点 &gt; 5</code></td>
+<td><code>and</code> や <code>like</code> などは小文字だけ</td>
+<td><code>在庫数 &lt; 10 and 発注点 &gt; 5</code></td>
+</tr>
+<tr>
+<td><code>納期 = today()</code></td>
+<td>関数の名前は大文字だけ</td>
+<td><code>納期 = TODAY()</code></td>
+</tr>
+<tr>
+<td><code>商品名 = '水'</code></td>
+<td>一重引用符は使えない</td>
+<td><code>商品名 = &quot;水&quot;</code></td>
+</tr>
+<tr>
+<td><code>開始 &gt; 09:30</code></td>
+<td>時刻は引用符で囲む</td>
+<td><code>開始 &gt; &quot;09:30&quot;</code></td>
+</tr>
+<tr>
+<td><code>在庫数 &gt; +5</code></td>
+<td>数値に <code>+</code> は付けられない</td>
+<td><code>在庫数 &gt; 5</code></td>
+</tr>
+<tr>
+<td><code>limit 10 order by $id asc</code></td>
+<td><code>order by</code> を先に書く</td>
+<td><code>order by $id asc limit 10</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="文法の定義" class="tsd-anchor-link">文法の定義<a href="#文法の定義" aria-label="パーマリンク" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>正確な定義は、次のファイルにあります。</p>
+<ul>
+<li><a href="../media/kql.bnf">kql.bnf</a>：Kintone のクエリの文法</li>
+<li><a href="../media/kqlx.bnf">kqlx.bnf</a>：KQLX で足した部分</li>
+</ul>
+</div></div><div class="col-sidebar"><div class="page-menu"><div class="tsd-navigation settings"><details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg><h3>テーマ設定</h3></summary><div class="tsd-accordion-details"><div class="tsd-filter-visibility"><span class="settings-label">メンバーの可視性</span><ul id="tsd-filter-options"><li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>保護</span></label></li><li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>継承</span></label></li></ul></div><div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">配色</label><select id="tsd-theme"><option value="os">自動</option><option value="light">ライト</option><option value="dark">ダーク</option></select></div></div></details></div><details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg><h3>このページ</h3></summary><div class="tsd-accordion-details"><a href="#クエリの文法"><span>クエリの文法</span></a><ul><li><a href="#全体の形"><span>全体の形</span></a></li><li><a href="#条件"><span>条件</span></a></li><li><ul><li><a href="#演算子"><span>演算子</span></a></li><li><a href="#and-と-or"><span>and と or</span></a></li></ul></li><li><a href="#値の書き方"><span>値の書き方</span></a></li><li><a href="#フィールドの指定"><span>フィールドの指定</span></a></li><li><a href="#関数"><span>関数</span></a></li><li><ul><li><a href="#日付の関数"><span>日付の関数</span></a></li><li><a href="#利用者の関数"><span>利用者の関数</span></a></li></ul></li><li><a href="#kqlx-で足した書き方"><span>KQLX で足した書き方</span></a></li><li><ul><li><a href="#like-と-contains-の違い"><span>like と @contains の違い</span></a></li></ul></li><li><a href="#フィールドの型ごとの決まり"><span>フィールドの型ごとの決まり</span></a></li><li><a href="#間違えやすいところ"><span>間違えやすいところ</span></a></li><li><a href="#文法の定義"><span>文法の定義</span></a></li></ul></div></details></div><div class="site-menu"><nav class="tsd-navigation"><a href="../modules.html">KQLX - v1.0.0-beta.1</a><ul class="tsd-small-nested-navigation" id="tsd-nav-container"><li>読み込み中...</li></ul></nav></div></div></div><footer><p class="tsd-generator"><a href="https://typedoc.org/" target="_blank">TypeDoc</a>を使用して生成</p><p>© 2026 wv-sumichan</p></footer><div class="overlay"></div><script>
+          try {
+            const generateLinkElement = document.querySelector(".tsd-generator a");
+            const link = document.createElement("a");
+            Object.assign(link, {
+              href: "https://github.com/dmnsgn/typedoc-material-theme",
+              target: "_blank",
+              rel: "noreferrer",
+              innerText: "typedoc-material-theme."
+            });
+            generateLinkElement.insertAdjacentElement("afterend", link);
+            generateLinkElement.insertAdjacentText("afterend", " with ");
+          } catch (error) {
+
+          }
+        </script></body></html>

@@ -1,0 +1,96 @@
+; ===========================================================================
+; KQLX — BNF (ABNF-style) Grammar
+; ===========================================================================
+; This file lists ONLY the differences from kql.bnf (Kintone standard).
+; Every rule not written here is the same as in kql.bnf.
+;
+; Grammar version: 1  (exported as GRAMMAR_VERSION)
+;
+; KQLX adds:
+;   - Field-to-field comparison    e.g.  CURRENT > LIMIT
+;   - Context references           e.g.  :RECORD.CUSTOMER_CODE, :MYFUNC(X, 3)
+;   - KQLX operators               e.g.  NAME @contains "abc"
+;
+; Sigils (neither appears anywhere in Kintone queries or field codes):
+;   "@"  → provided by KQLX itself (operators). Users cannot define "@" names.
+;   ":"  → provided by the developer through the context (values / functions).
+;          Values of ":" come from outside the query, never from the record
+;          being evaluated.
+; Keeping the two apart means adding a new "@" name to KQLX can never take
+; over a name a user defined in the context. See DESIGN.md.
+;
+; No whitespace is allowed between the sigil, the name, "." and "(".
+; Whitespace elsewhere follows section 0 of kql.bnf (SP / OWS).
+; ===========================================================================
+
+; ---------------------------------------------------------------------------
+; 2. Condition expressions  [extends kql.bnf]
+; ---------------------------------------------------------------------------
+
+primary-expr    =/ contains-expr
+
+; ---------------------------------------------------------------------------
+; 3. Comparison  [replaces kql.bnf]
+; ---------------------------------------------------------------------------
+; Both sides may be a field or a value. Kintone itself requires a field on the
+; left and a value on the right; other combinations are evaluated locally:
+;   field  op value   → Kintone
+;   value  op field   → Kintone (left and right are swapped when binding)
+;   field  op field   → local only
+;   value  op value   → local only
+
+comparison      = operand OWS comp-op OWS operand
+
+operand         = field-ref
+                / value
+
+; ---------------------------------------------------------------------------
+; 5. LIKE / NOT LIKE  [replaces kql.bnf]
+; ---------------------------------------------------------------------------
+; Same word search as Kintone. The right-hand side may also be a field
+; (local only) or a context reference.
+
+like-expr       = field-ref SP like-op OWS pattern   ; SP before a field-ref pattern
+
+pattern         = string-literal
+                / field-ref
+                / context-ref
+
+; ---------------------------------------------------------------------------
+; 8. Values  [extends kql.bnf]
+; ---------------------------------------------------------------------------
+
+value           =/ context-ref
+
+; ---------------------------------------------------------------------------
+; 12. KQLX operators  [new]  — "@"
+; ---------------------------------------------------------------------------
+; Plain substring match (case-insensitive). Local only.
+
+contains-expr   = field-ref SP contains-op OWS pattern
+
+contains-op     = "@contains" / "not" SP "@contains"
+
+; ---------------------------------------------------------------------------
+; 13. Context references  [new]  — ":"
+; ---------------------------------------------------------------------------
+
+context-ref     = context-function-call
+                / variable-ref
+
+; --- Variables -------------------------------------------------------------
+;   :RECORD.CUSTOMER_CODE   field CUSTOMER_CODE of the variable RECORD
+;   :RECORD.$id             system field of the variable RECORD
+;   :CURRENT_USER           the variable itself
+
+variable-ref    = ":" context-name [ "." field-code ]
+
+; --- Functions -------------------------------------------------------------
+;   :DATEADD(X, 3)             a field argument → evaluated per record (local)
+;   :DATEADD("2026-01-01", 3)  value arguments only → computed once (Kintone)
+
+context-function-call = ":" context-name "(" [ context-function-args ] ")"
+
+context-function-args = operand *( OWS "," OWS operand )
+
+context-name    = user-field-code       ; same characters as field codes

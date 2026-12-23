@@ -1,0 +1,1 @@
+{"version":3,"file":"bind.d.ts","sourceRoot":"","sources":["../../src/binding/bind.ts"],"names":[],"mappings":"AAUA,OAAO,KAAK,EACX,KAAK,EAEL,MAAM,WAAW,CAAC;AACnB,OAAO,KAAK,EAAE,OAAO,EAAc,MAAM,eAAe,CAAC;AAQzD,wBAAgB,IAAI,CAAC,KAAK,EAAE,KAAK,EAAE,GAAG,EAAE,OAAO,GAAG,KAAK,CAEtD"}

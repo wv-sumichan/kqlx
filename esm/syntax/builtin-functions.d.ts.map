@@ -1,0 +1,1 @@
+{"version":3,"file":"builtin-functions.d.ts","sourceRoot":"","sources":["../../src/syntax/builtin-functions.ts"],"names":[],"mappings":"AAMA,OAAO,KAAK,EAAE,mBAAmB,EAAE,mBAAmB,EAAE,MAAM,WAAW,CAAC;AAE1E,eAAO,MAAM,YAAY,yFAEf,CAAC;AAgCX,wBAAgB,qBAAqB,CAAC,IAAI,EAAE,MAAM,GAAG,IAAI,IAAI,mBAAmB,CAE/E;AAED,qCAAqC;AACrC,wBAAgB,gBAAgB,CAAC,IAAI,EAAE,mBAAmB,GAAG,MAAM,GAAG,IAAI,CA2BzE"}

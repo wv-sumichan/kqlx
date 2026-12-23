@@ -1,0 +1,1 @@
+{"version":3,"file":"word-search.d.ts","sourceRoot":"","sources":["../../src/evaluation/word-search.ts"],"names":[],"mappings":"AAyBA,UAAU,KAAK;IACd,IAAI,EAAE,MAAM,GAAG,MAAM,CAAC;IACtB,KAAK,EAAE,MAAM,CAAC;CACd;AAED,0BAA0B;AAC1B,wBAAgB,iBAAiB,CAAC,KAAK,EAAE,MAAM,EAAE,OAAO,EAAE,MAAM,GAAG,OAAO,CAiBzE;AA2CD;;;;;;;GAOG;AACH,wBAAgB,QAAQ,CAAC,CAAC,EAAE,MAAM,GAAG,KAAK,EAAE,CAiB3C"}

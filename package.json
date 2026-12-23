@@ -1,0 +1,70 @@
+{
+  "private": true,
+  "name": "kqlx",
+  "version": "1.0.0-beta.1",
+  "description": "Kintone のクエリ文法とその拡張（KQLX）の解析・変換・評価ライブラリ",
+  "author": "wv-sumichan",
+  "license": "MIT",
+  "main": "esm/index.js",
+  "types": "esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./esm/index.d.ts",
+        "default": "./esm/index.js"
+      },
+      "require": {
+        "types": "./cjs/index.d.ts",
+        "default": "./cjs/index.js"
+      }
+    }
+  },
+  "files": [
+    "esm",
+    "cjs",
+    "dist",
+    "src",
+    "!src/**/*.test.ts",
+    "kql.bnf",
+    "kqlx.bnf",
+    "THIRD_PARTY_NOTICES.md",
+    "guide",
+    "DESIGN.md"
+  ],
+  "scripts": {
+    "build": "npx webpack --mode development",
+    "build:prod": "npx webpack --mode production",
+    "build:esm": "npx tsc --project . --module esnext --moduleResolution bundler --outDir ./esm",
+    "build:cjs": "npx tsc --project . --module commonjs --moduleResolution bundler --outDir ./cjs && node -e \"require('fs').writeFileSync('cjs/package.json', JSON.stringify({ type: 'commonjs' }))\"",
+    "build:typedoc": "typedoc",
+    "build:all": "npm run build && npm run build:prod && npm run build:esm && npm run build:cjs && npm run build:typedoc",
+    "dev": "tsc --watch",
+    "test": "node --test \"src/**/*.test.ts\""
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.0",
+    "@babel/plugin-transform-runtime": "^7.29.0",
+    "@babel/preset-env": "^7.29.2",
+    "babel-loader": "^10.1.1",
+    "ts-loader": "^9.5.4",
+    "typedoc": "^0.28.18",
+    "typedoc-material-theme": "^1.4.1",
+    "typescript": "^6.0.2",
+    "webpack": "^5.105.4",
+    "webpack-cli": "^7.0.2"
+  },
+  "type": "module",
+  "volta": {
+    "node": "24.14.1"
+  },
+  "dependencies": {
+    "@babel/runtime-corejs3": "^7.29.2",
+    "@types/core-js": "^2.5.8",
+    "core-js": "^3.49.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wv-sumichan/kqlx.git"
+  },
+  "homepage": "https://wv-sumichan.github.io/kqlx/"
+}

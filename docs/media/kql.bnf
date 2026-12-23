@@ -1,0 +1,240 @@
+; ===========================================================================
+; Kintone Query Language — BNF (ABNF-style) Grammar
+; ===========================================================================
+; Based on: https://cybozu.dev/ja/kintone/docs/overview/query/
+;
+; This grammar covers the full query string accepted by Kintone REST API
+; endpoints such as GET /k/v1/records.json?query=...
+; It does not check which operators each field type accepts.
+; ===========================================================================
+
+; ---------------------------------------------------------------------------
+; 0. Whitespace
+; ---------------------------------------------------------------------------
+; Whitespace between tokens may be omitted, except between two words
+; (field codes, keywords, function names), where at least one is required:
+;   NUM>5   NUM in(100,9)   (NUM>5)and(NUM<200)   are all accepted.
+; Space, tab, CR, LF and the full-width space U+3000 all count as whitespace.
+;
+; Keywords (and / or / in / not / like / is / empty / order / by / asc / desc
+; / limit / offset) are lowercase only. Function names and their keyword
+; arguments (DAYS, MONDAY, LAST, ...) are uppercase only.
+
+SP              = 1*WS                     ; required whitespace
+OWS             = *WS                      ; optional whitespace
+WS              = %x20 / %x09 / %x0A / %x0D / %x3000
+
+; ---------------------------------------------------------------------------
+; 1. Top-level
+; ---------------------------------------------------------------------------
+
+query           = OWS [ condition-expr ] [ OWS order-by-clause ]
+                                         [ OWS limit-clause ]
+                                         [ OWS offset-clause ] OWS
+
+; NOTE: options MUST appear in this order: order by → limit → offset
+
+; ---------------------------------------------------------------------------
+; 2. Condition expressions (WHERE part)
+; ---------------------------------------------------------------------------
+
+condition-expr  = or-expr
+
+or-expr         = and-expr *( OWS "or" OWS and-expr )
+
+and-expr        = primary-expr *( OWS "and" OWS primary-expr )
+
+primary-expr    = comparison
+                / in-expr
+                / like-expr
+                / is-expr
+                / "(" OWS condition-expr OWS ")"
+
+; ---------------------------------------------------------------------------
+; 3. Comparison operators:  =  !=  >  <  >=  <=
+; ---------------------------------------------------------------------------
+
+comparison      = field-ref OWS comp-op OWS value
+
+comp-op         = "=" / "!=" / ">=" / "<=" / ">" / "<"
+
+; ---------------------------------------------------------------------------
+; 4. IN / NOT IN
+; ---------------------------------------------------------------------------
+
+in-expr         = field-ref SP in-op OWS "(" OWS value-list OWS ")"
+
+in-op           = "in" / "not" SP "in"
+
+value-list      = value *( OWS "," OWS value )
+
+; ---------------------------------------------------------------------------
+; 5. LIKE / NOT LIKE
+; ---------------------------------------------------------------------------
+; Word search. See "キーワード入力時の注意事項":
+;   https://jp.kintone.help/k/ja/id/040689#search_search_details_60
+; The whole value is one phrase, like a keyword in double quotes in the
+; search box: "a b" matches the words a and b in this order, not a AND b.
+
+like-expr       = field-ref SP like-op OWS string-literal
+
+like-op         = "like" / "not" SP "like"
+
+; ---------------------------------------------------------------------------
+; 6. IS / IS NOT  (empty check)
+; ---------------------------------------------------------------------------
+
+is-expr         = field-ref SP is-op SP empty-keyword
+
+is-op           = "is" / "is" SP "not"
+
+empty-keyword   = "empty"
+
+; ---------------------------------------------------------------------------
+; 7. Field references
+; ---------------------------------------------------------------------------
+; Regular field codes, the system identifier $id, and related-record dot
+; notation  e.g. Company.Name / Company.$id  (関連レコードのフィールド)
+;
+; Fields inside a table (サブテーブル) are referenced by their own field code
+; only, without the table's code. Kintone requires in / not in for them.
+
+field-ref       = [ field-code "." ] field-code
+
+field-code      = system-field / user-field-code
+
+system-field    = "$id"
+                ; The only "$" name. $revision is rejected.
+                ; 作成者 / Created_by and the like are ordinary field codes.
+
+user-field-code = field-code-head *field-code-char
+                ; User-defined field codes:
+                ;   head : letter / kana / kanji / underscore (half or full)
+                ;   rest : head chars + digits (half or full) + middle-dot +
+                ;          fullwidth currency symbols
+
+field-code-head = ALPHA / "_"                  ; 半角英字・半角アンダースコア
+                / ALPHA-FW / LOWLINE-FW         ; 全角英字・全角アンダースコア
+                / HIRAGANA                      ; ひらがな
+                / KATAKANA-FW / KATAKANA-HW     ; カタカナ（全角・半角）
+                / KANJI                         ; 漢字
+
+field-code-char = field-code-head
+                / DIGIT / DIGIT-FW              ; 数字（半角・全角）
+                / CURRENCY-FW                   ; 全角通貨記号
+
+; ---------------------------------------------------------------------------
+; 8. Values
+; ---------------------------------------------------------------------------
+; Dates, times and datetimes are written as strings:
+;   "2022-09-29"   "09:30"   "2022-09-29T05:00:00Z"
+; An unquoted time (09:30) is rejected.
+; Numbers may also be written as strings ("5").
+
+value           = string-literal
+                / number-literal
+                / function-call
+
+; --- String literal ---
+; Double quotes only. Single quotes are rejected.
+string-literal  = DQUOTE *string-char DQUOTE
+
+string-char     = %x20-21          ; space through !
+                / %x23-5B          ; # through [
+                / %x5D-10FFFF      ; ] through end of Unicode
+                / WS
+                / escape-seq
+
+; The same escapes as JSON. Any other "\" sequence is rejected.
+escape-seq      = "\" ( DQUOTE / "\" / "/" / "b" / "f" / "n" / "r" / "t" )
+                / "\" "u" 4HEXDIG                ; UTF-16 code unit
+
+; --- Number literal ---
+; No leading "+".
+number-literal  = [ "-" ] 1*DIGIT [ "." 1*DIGIT ]
+
+; ---------------------------------------------------------------------------
+; 9. Functions
+; ---------------------------------------------------------------------------
+
+function-call   = no-arg-function "(" ")"
+                / "FROM_TODAY" "(" OWS integer OWS "," OWS period-unit OWS ")"
+                / week-function "(" OWS [ day-of-week OWS ] ")"
+                / month-function "(" OWS [ day-of-month OWS ] ")"
+
+no-arg-function = "LOGINUSER" / "PRIMARY_ORGANIZATION"
+                / "NOW" / "TODAY" / "YESTERDAY" / "TOMORROW"
+                / "THIS_YEAR" / "LAST_YEAR" / "NEXT_YEAR"
+
+week-function   = "THIS_WEEK" / "LAST_WEEK" / "NEXT_WEEK"
+
+month-function  = "THIS_MONTH" / "LAST_MONTH" / "NEXT_MONTH"
+
+integer         = [ "-" ] 1*DIGIT
+
+period-unit     = "DAYS" / "WEEKS" / "MONTHS" / "YEARS"
+                ; MONTHS / YEARS: a day the month does not have becomes the
+                ; last day of that month (Oct 30 - 8 months = Feb 28).
+
+day-of-week     = "SUNDAY" / "MONDAY" / "TUESDAY" / "WEDNESDAY"
+                / "THURSDAY" / "FRIDAY" / "SATURDAY"
+
+day-of-month    = 1*2DIGIT / "LAST"
+                ; 1-31, or LAST (end of month). A day the month does not have
+                ; becomes the 1st of the next month (THIS_MONTH(31) in
+                ; November = December 1).
+
+; ---------------------------------------------------------------------------
+; 10. Query options (order by / limit / offset)
+; ---------------------------------------------------------------------------
+
+order-by-clause = "order" SP "by" SP order-item *( OWS "," OWS order-item )
+
+order-item      = field-ref SP sort-direction
+
+sort-direction  = "asc" / "desc"
+
+limit-clause    = "limit" SP non-neg-integer
+                ; 0-500 for Get Records ("limit must be 500 or less.")
+
+offset-clause   = "offset" SP non-neg-integer
+                ; 0-10000
+
+non-neg-integer = 1*DIGIT
+
+; ---------------------------------------------------------------------------
+; 11. Core terminals (RFC 5234 conventions)
+; ---------------------------------------------------------------------------
+
+ALPHA           = %x41-5A / %x61-7A       ; A-Z / a-z
+DIGIT           = %x30-39                  ; 0-9
+HEXDIG          = DIGIT / %x41-46 / %x61-66 ; 0-9 / A-F / a-f
+DQUOTE          = %x22                     ; "
+
+; --- Unicode terminals for Japanese field codes ---
+
+ALPHA-FW        = %xFF21-FF3A / %xFF41-FF5A
+                ; Ａ-Ｚ / ａ-ｚ  全角英字
+
+LOWLINE-FW      = %xFF3F
+                ; ＿  全角アンダースコア
+
+DIGIT-FW        = %xFF10-FF19
+                ; ０-９  全角数字
+
+HIRAGANA        = %x3041-3096 / %x309D-309F
+                ; ぁ-ゖ / ゝ-ゟ  ひらがな（小書き・通常・繰り返し記号）
+
+KATAKANA-FW     = %x30A1-30FF
+                ; ァ-ヿ  全角カタカナ（小書き・通常・中点 U+30FB・長音符 U+30FC・繰り返し記号）
+
+KATAKANA-HW     = %xFF65-FF9F
+                ; ｦ-ﾟ  半角カタカナ
+
+KANJI           = %x4E00-9FFF             ; CJK統合漢字（基本）
+                / %x3400-4DBF             ; CJK統合漢字拡張A
+                / %xF900-FAFF             ; CJK互換漢字
+                / %x3005-3007             ; 々 〆 〇
+
+CURRENCY-FW     = %xFF04                  ; ＄  全角ドル記号
+                / %xFFE0-FFE6             ; ￠-￦  全角通貨記号（セント・ポンド・円・ウォン等）
