@@ -32,12 +32,12 @@
     "DESIGN.md"
   ],
   "scripts": {
-    "build": "npx webpack --mode development",
+    "build:dev": "npx webpack --mode development",
     "build:prod": "npx webpack --mode production",
     "build:esm": "npx tsc --project . --module esnext --moduleResolution bundler --outDir ./esm",
     "build:cjs": "npx tsc --project . --module commonjs --moduleResolution bundler --outDir ./cjs && node -e \"require('fs').writeFileSync('cjs/package.json', JSON.stringify({ type: 'commonjs' }))\"",
     "build:typedoc": "typedoc",
-    "build:all": "npm run build && npm run build:prod && npm run build:esm && npm run build:cjs && npm run build:typedoc",
+    "build:all": "npm run build:dev && npm run build:prod && npm run build:esm && npm run build:cjs && npm run build:typedoc",
     "dev": "tsc --watch",
     "test": "node --test \"src/**/*.test.ts\""
   },
@@ -45,7 +45,10 @@
     "@babel/core": "^7.29.0",
     "@babel/plugin-transform-runtime": "^7.29.0",
     "@babel/preset-env": "^7.29.2",
+    "@babel/runtime-corejs3": "^7.29.2",
+    "@types/core-js": "^2.5.8",
     "babel-loader": "^10.1.1",
+    "core-js": "^3.49.0",
     "ts-loader": "^9.5.4",
     "typedoc": "^0.28.18",
     "typedoc-material-theme": "^1.4.1",
@@ -56,11 +59,6 @@
   "type": "module",
   "volta": {
     "node": "24.14.1"
-  },
-  "dependencies": {
-    "@babel/runtime-corejs3": "^7.29.2",
-    "@types/core-js": "^2.5.8",
-    "core-js": "^3.49.0"
   },
   "repository": {
     "type": "git",
